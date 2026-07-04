@@ -1,69 +1,51 @@
-"""
-Caesar Cipher Program
-Encrypts and decrypts text using the Caesar Cipher algorithm.
-"""
+# Caesar Cipher
 
+A simple Python program to encrypt and decrypt text using the classic Caesar Cipher algorithm.
 
-def caesar_shift(text, shift, mode="encrypt"):
-    """
-    Shift each letter in `text` by `shift` positions.
-    mode: "encrypt" shifts forward, "decrypt" shifts backward.
-    Non-alphabetic characters are left unchanged. Case is preserved.
-    """
-    if mode == "decrypt":
-        shift = -shift
+## Features
 
-    result = []
-    for char in text:
-        if char.isalpha():
-            base = ord('A') if char.isupper() else ord('a')
-            # Shift within the 26-letter alphabet, wrapping around
-            new_char = chr((ord(char) - base + shift) % 26 + base)
-            result.append(new_char)
-        else:
-            # Keep spaces, punctuation, digits, etc. unchanged
-            result.append(char)
+- Encrypt or decrypt any message with a chosen integer shift value
+- Preserves letter case (uppercase stays uppercase, lowercase stays lowercase)
+- Leaves spaces, punctuation, and numbers unchanged
+- Supports negative shifts and shifts larger than 26 (wraps around the alphabet automatically)
 
-    return "".join(result)
+## Requirements
 
+- Python 3.x
+- No external dependencies
 
-def encrypt(text, shift):
-    return caesar_shift(text, shift, mode="encrypt")
+## Usage
 
+Run the script from your terminal:
 
-def decrypt(text, shift):
-    return caesar_shift(text, shift, mode="decrypt")
+```bash
+python3 caesar_cipher.py
+```
 
+You'll be prompted to:
+1. Choose whether to encrypt (`1`) or decrypt (`2`)
+2. Enter your message
+3. Enter a shift value (an integer)
 
-def get_shift_value():
-    while True:
-        try:
-            return int(input("Enter shift value (integer): ").strip())
-        except ValueError:
-            print("Please enter a valid integer for the shift value.")
+### Example
 
+```
+=== Caesar Cipher ===
+1. Encrypt a message
+2. Decrypt a message
+Choose an option (1 or 2): 1
+Enter your message: Hello, World!
+Enter shift value (integer): 3
 
-def main():
-    print("=== Caesar Cipher ===")
-    print("1. Encrypt a message")
-    print("2. Decrypt a message")
+Encrypted message: Khoor, Zruog!
+```
 
-    while True:
-        choice = input("Choose an option (1 or 2): ").strip()
-        if choice in ("1", "2"):
-            break
-        print("Invalid choice. Please enter 1 or 2.")
+To reverse it, choose option `2`, enter `Khoor, Zruog!` as the message, and `3` as the shift — you'll get back `Hello, World!`.
 
-    message = input("Enter your message: ")
-    shift = get_shift_value()
+## How It Works
 
-    if choice == "1":
-        result = encrypt(message, shift)
-        print(f"\nEncrypted message: {result}")
-    else:
-        result = decrypt(message, shift)
-        print(f"\nDecrypted message: {result}")
+Each letter in the message is shifted forward (encrypt) or backward (decrypt) through the alphabet by the given number of positions, wrapping around using modulo 26 arithmetic. Non-alphabetic characters are passed through unchanged.
 
+## License
 
-if __name__ == "__main__":
-    main()
+Free to use and modify.
